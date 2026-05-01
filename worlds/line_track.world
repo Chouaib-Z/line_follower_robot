@@ -1,0 +1,416 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="line_track_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"        name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"   name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system"         name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system"         name="gz::sim::systems::Contact"/>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- White ground plane so black line is clearly visible -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================
+         OVAL TRACK: 2 straights + 2 smooth semicircular curves
+         Straight length: 2.5m, Curve radius: 1.2m
+         Robot starts at (-1.2, -1.2) facing right
+         ============================================================ -->
+
+    <model name="straight_bottom">
+      <static>true</static>
+      <pose>0.0000 -1.2000 0.001 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>2.5000 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>2.5000 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="straight_top">
+      <static>true</static>
+      <pose>0.0000 1.2000 0.001 0 0 0.0000</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>2.5000 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>2.5000 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_0">
+      <static>true</static>
+      <pose>1.4066 -1.1897 0.001 0 0 0.1309</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_1">
+      <static>true</static>
+      <pose>1.7092 -1.1087 0.001 0 0 0.3927</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_2">
+      <static>true</static>
+      <pose>1.9805 -0.9520 0.001 0 0 0.6545</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_3">
+      <static>true</static>
+      <pose>2.2020 -0.7305 0.001 0 0 0.9163</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_4">
+      <static>true</static>
+      <pose>2.3587 -0.4592 0.001 0 0 1.1781</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_5">
+      <static>true</static>
+      <pose>2.4397 -0.1566 0.001 0 0 1.4399</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_6">
+      <static>true</static>
+      <pose>2.4397 0.1566 0.001 0 0 1.7017</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_7">
+      <static>true</static>
+      <pose>2.3587 0.4592 0.001 0 0 1.9635</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_8">
+      <static>true</static>
+      <pose>2.2020 0.7305 0.001 0 0 2.2253</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_9">
+      <static>true</static>
+      <pose>1.9805 0.9520 0.001 0 0 2.4871</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_10">
+      <static>true</static>
+      <pose>1.7092 1.1087 0.001 0 0 2.7489</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_right_11">
+      <static>true</static>
+      <pose>1.4066 1.1897 0.001 0 0 3.0107</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_0">
+      <static>true</static>
+      <pose>-1.4066 1.1897 0.001 0 0 3.2725</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_1">
+      <static>true</static>
+      <pose>-1.7092 1.1087 0.001 0 0 3.5343</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_2">
+      <static>true</static>
+      <pose>-1.9805 0.9520 0.001 0 0 3.7961</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_3">
+      <static>true</static>
+      <pose>-2.2020 0.7305 0.001 0 0 4.0579</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_4">
+      <static>true</static>
+      <pose>-2.3587 0.4592 0.001 0 0 4.3197</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_5">
+      <static>true</static>
+      <pose>-2.4397 0.1566 0.001 0 0 4.5815</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_6">
+      <static>true</static>
+      <pose>-2.4397 -0.1566 0.001 0 0 4.8433</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_7">
+      <static>true</static>
+      <pose>-2.3587 -0.4592 0.001 0 0 5.1051</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_8">
+      <static>true</static>
+      <pose>-2.2020 -0.7305 0.001 0 0 5.3669</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_9">
+      <static>true</static>
+      <pose>-1.9805 -0.9520 0.001 0 0 5.6287</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_10">
+      <static>true</static>
+      <pose>-1.7092 -1.1087 0.001 0 0 5.8905</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="curve_left_11">
+      <static>true</static>
+      <pose>-1.4066 -1.1897 0.001 0 0 6.1523</pose>
+      <link name="link">
+        <visual name="v">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <collision name="c">
+          <geometry><box><size>0.3299 0.06 0.001</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+  </world>
+</sdf>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml  (ROS2 Jazzy / Gazebo Harmonic version)
+  =====================================================
+  gazebo_ros_pkgs   -> replaced by ros_gz (ros_gz_sim, ros_gz_bridge)
+  gazebo            -> replaced by gz-sim (Gazebo Harmonic)
+-->
+<package format="3">
+  <name>line_follower_robot</name>
+  <version>1.0.0</version>
+  <description>Line following robot with PID control. ROS2 Jazzy + Gazebo Harmonic.</description>
+  <maintainer email="student@university.edu">Student</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <!-- Core ROS2 Python -->
+  <depend>rclpy</depend>
+
+  <!-- Robot description -->
+  <depend>robot_state_publisher</depend>
+  <depend>xacro</depend>
+
+  <!-- Gazebo Harmonic integration (replaces gazebo_ros_pkgs in Jazzy) -->
+  <depend>ros_gz_sim</depend>
+  <depend>ros_gz_bridge</depend>
+
+  <!-- Visualization -->
+  <depend>rviz2</depend>
+
+  <!-- Message types -->
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+
+  <!-- Image bridge -->
+  <depend>cv_bridge</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
