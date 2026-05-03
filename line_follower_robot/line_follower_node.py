@@ -77,15 +77,15 @@ class LineFollowerNode(Node):
         # Kp: Main correction strength. Too high = oscillates left/right.
         # Ki: Drift correction. Keep small. Too high = unstable.
         # Kd: Damping. Reduces oscillation. Too high = sluggish.
-        self.Kp = 0.008   # Proportional gain
-        self.Ki = 0.0001  # Integral gain
-        self.Kd = 0.003   # Derivative gain
+        self.Kp = 0.003   # Proportional gain
+        self.Ki = 0.0  # Integral gain
+        self.Kd = 0.002   # Derivative gain
 
         # ============================================================
         # ROBOT SPEED SETTINGS
         # ============================================================
-        self.linear_speed = 0.2   # Forward speed in m/s (constant)
-        self.max_angular  = 2.0   # Max turning speed in rad/s (safety limit)
+        self.linear_speed = 0.08   # Forward speed in m/s (constant)
+        self.max_angular  = 0.5   # Max turning speed in rad/s (safety limit)
 
         # ============================================================
         # PID STATE VARIABLES

@@ -8,7 +8,7 @@
   <xacro:property name="wheel_radius"   value="0.05"/>
   <xacro:property name="wheel_width"    value="0.04"/>
   <xacro:property name="wheel_mass"     value="0.3"/>
-  <xacro:property name="caster_radius"  value="0.025"/>
+  <xacro:property name="caster_radius"  value="0.015"/>
 
   <gazebo>
     <plugin filename="gz-sim-diff-drive-system"
@@ -162,16 +162,16 @@
   <joint name="caster_front_joint" type="fixed">
     <parent link="base_link"/>
     <child link="caster_wheel"/>
-    <origin xyz="0.12 0 -0.04" rpy="0 0 0"/>
+    <origin xyz="0.12 0 -0.03" rpy="0 0 0"/>
   </joint>
 
   <link name="caster_wheel_rear">
     <visual>
-      <geometry><sphere radius="0.025"/></geometry>
+      <geometry><sphere radius="0.015"/></geometry>
       <material name="gray"><color rgba="0.5 0.5 0.5 1.0"/></material>
     </visual>
     <collision>
-      <geometry><sphere radius="0.025"/></geometry>
+      <geometry><sphere radius="0.015"/></geometry>
     </collision>
     <inertial>
       <mass value="0.05"/>
@@ -182,7 +182,7 @@
   <joint name="caster_rear_joint" type="fixed">
     <parent link="base_link"/>
     <child link="caster_wheel_rear"/>
-    <origin xyz="-0.12 0 -0.04" rpy="0 0 0"/>
+    <origin xyz="-0.12 0 -0.03" rpy="0 0 0"/>
   </joint>
 
   <!-- Camera at front, angled down to see floor -->
