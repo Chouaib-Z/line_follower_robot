@@ -98,7 +98,7 @@ def generate_launch_description():
                 '-topic', 'robot_description',
                 '-x', '-1.25',
                 '-y', '-1.20',
-                '-z', '-0.15',
+                '-z', '0.15',
                 '-Y', '0.0',
             ],
             output='screen'
@@ -131,7 +131,7 @@ def generate_launch_description():
                 '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
 
                 # Camera info: Gazebo -> ROS2
-                '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
+                '/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
 
                 # Odometry: Gazebo -> ROS2
                 '/model/line_follower/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
